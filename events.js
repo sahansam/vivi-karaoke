@@ -74,7 +74,7 @@ window.EVENTS = [
     text:    "Karaoke by Vivi in Massi's Taverna – singen, lachen, Spaß haben.",
     flyer:   "flyer.jpg",
     photos:  3,
-    videos:  ["https://www.instagram.com/reel/DfgB5XnNhLS/?gwpx=Zjk3Z203YmR6aXc0"], 
+    //videos:  ["https://www.instagram.com/reel/DfgB5XnNhLS/?gwpx=Zjk3Z203YmR6aXc0"], 
   },
 
 ];
