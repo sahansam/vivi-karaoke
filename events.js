@@ -20,6 +20,19 @@
    ===================================================================== */
 
 window.EVENTS = [
+     {
+    id:      "2026-12-19-lincontro",
+    date:    "2026-12-19",
+    time:    "20:00",
+    title:   "Weihnachts-Karaoke mit Vivi",
+    venue:   "l'incontro",
+    address: "Überkinger Straße 2",
+    city:    "Stuttgart-Bad Cannstatt",
+    info:    ["Raucherlokal", "Eintritt frei"],
+    text:    "Weihnachts-Karaoke im l'incontro in Bad Cannstatt – komm vorbei und sing mit!",
+    flyer:   "flyer.jpg",
+    photos:  0,
+  },
 
   {
     id:      "2027-01-09-massis-taverna",
