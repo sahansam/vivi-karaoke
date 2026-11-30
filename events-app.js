@@ -36,8 +36,8 @@
       description: e.text || "",
       image: e.flyer ? [BASE + folder(e) + e.flyer] : [BASE + "og-image.jpg"],
       location: { "@type": "Place", name: e.venue, address: { "@type": "PostalAddress", streetAddress: e.address || "", addressLocality: e.city || "", addressCountry: "DE" } },
-      organizer: { "@type": "Organization", name: "Vivi's Mic Drop", url: BASE },
-      performer: { "@type": "PerformingGroup", name: "Vivi's Mic Drop" }
+      organizer: { "@type": "Organization", name: "Vivi Karaoke & Sound", url: BASE },
+      performer: { "@type": "PerformingGroup", name: "Vivi Karaoke & Sound" }
     }));
     const s = document.createElement("script"); s.type = "application/ld+json";
     s.textContent = JSON.stringify(ld); document.head.appendChild(s);
@@ -106,7 +106,7 @@
     }
     al.innerHTML = `<div class="alb-in">
       <div class="alb-h"><div><h3>${esc(e.venue)}</h3><p>${esc(whenPast(e))} · ${e.photos.length} ${e.photos.length === 1 ? "Foto" : "Fotos"}</p>
-      <p class="alb-note">© Vivi's Mic Drop · Du möchtest ein Foto in Originalqualität? <a href="https://wa.me/${WA}?text=${encodeURIComponent("Hallo Vivi! 😊 Ich war beim Karaoke-Abend im " + e.venue + " (" + whenPast(e) + ") und hätte gern ein paar Fotos in Originalqualität. Vielen Dank!")}" target="_blank" rel="noopener">Schreib uns auf WhatsApp</a> – wir schicken es dir gern zu.</p>
+      <p class="alb-note">© Vivi Karaoke &amp; Sound · Du möchtest ein Foto in Originalqualität? <a href="https://wa.me/${WA}?text=${encodeURIComponent("Hallo Vivi! 😊 Ich war beim Karaoke-Abend im " + e.venue + " (" + whenPast(e) + ") und hätte gern ein paar Fotos in Originalqualität. Vielen Dank!")}" target="_blank" rel="noopener">Schreib uns auf WhatsApp</a> – wir schicken es dir gern zu.</p>
       <p class="alb-note alb-small">Du bist auf einem Foto und möchtest es nicht online sehen? <a href="https://wa.me/${WA}?text=${encodeURIComponent("Hallo Vivi, bitte entfernt ein Foto vom Karaoke-Abend im " + e.venue + " (" + whenPast(e) + "). Foto Nr.: ")}" target="_blank" rel="noopener">Kurze Nachricht genügt</a> – wir entfernen es umgehend.</p></div>
       <button class="alb-x" aria-label="Album schließen">✕</button></div>
       <div class="al-g">${e.photos.map((f, i) => `<button data-i="${i}" aria-label="Foto ${i + 1} groß anzeigen"><img src="${esc(src(e, "thumbs/" + f))}" data-full="${esc(src(e, f))}" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" alt="Karaoke im ${esc(e.venue)}, ${esc(whenPast(e))}, Foto ${i + 1}" loading="lazy" decoding="async"></button>`).join("")}</div>
