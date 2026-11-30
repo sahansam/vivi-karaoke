@@ -94,3 +94,23 @@
 .lb-o{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:var(--ink);font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .lb-o[hidden]{display:none}
 .lb{padding-bottom:100px}
+
+/* Video gallery (plays inside the site) */
+.ev-a .ev-vid{background:transparent;color:var(--cream);border:1px solid rgba(227,184,88,.7)}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vg-t{position:relative;padding:0;border:1px solid rgba(227,184,88,.35);border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:#120a18;cursor:pointer}
+.vg-t img{width:100%;height:100%;object-fit:cover;filter:brightness(.82);display:block}
+.vg-t img.fb{filter:brightness(.45) saturate(1.1)}
+.vg-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-size:1.4rem;padding-left:4px;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:transform .15s}
+.vg-t:hover .vg-play{transform:translate(-50%,-50%) scale(1.08)}
+.vg-l{position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:var(--cream);font-weight:700;font-size:.9rem;text-align:left}
+.vid-note{margin:12px 0 0;color:var(--mute);font-size:.8rem;line-height:1.45;max-width:62ch}
+.vid-note a{color:var(--mute);text-decoration:underline;font-weight:600}
+.vp{position:fixed;inset:0;z-index:100;background:#0d0611;display:none;align-items:center;justify-content:center;padding:56px 8px 48px}
+.vp.on{display:flex}
+.vp button{position:absolute;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.6rem;line-height:1;cursor:pointer;z-index:2}
+.vp-box{width:min(100%,960px);aspect-ratio:16/9;max-height:100%;background:#000;border-radius:10px;overflow:hidden}
+.vp-box.tall{width:auto;height:min(100%,820px);aspect-ratio:9/16;max-width:100%}
+.vp-box iframe{width:100%;height:100%;border:0;display:block;background:#000}
+@media (min-width:640px){.vg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vg-play{width:56px;height:56px}}
+@media (min-width:960px){.vg{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}

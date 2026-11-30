@@ -4,7 +4,8 @@
   // photos can be a number (12 -> 01.jpg … 12.jpg) or a list of file names
   const pad = (i, n) => String(i).padStart(n > 99 ? 3 : 2, "0") + ".jpg";
   const list = (window.EVENTS || []).map(e => Object.assign({}, e, {
-    photos: typeof e.photos === "number" ? Array.from({ length: e.photos }, (_, i) => pad(i + 1, e.photos)) : (e.photos || [])
+    photos: typeof e.photos === "number" ? Array.from({ length: e.photos }, (_, i) => pad(i + 1, e.photos)) : (e.photos || []),
+    videos: (Array.isArray(e.videos) ? e.videos : e.videos ? [e.videos] : []).filter(u => /^https:\/\/([a-z0-9-]+\.)*(instagram\.com|youtube\.com|youtu\.be|tiktok\.com)\//i.test(String(u).trim())).map(u => String(u).trim())
   }));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const folder = e => "events/" + e.id + "/";
@@ -82,9 +83,11 @@
     const fl = e.flyer ? `<button class="ev-fl" data-fl="${esc(src(e, e.flyer))}" aria-label="Flyer groß anzeigen"><img src="${esc(src(e, e.flyer))}" alt="Flyer: Karaoke im ${esc(e.venue)}, ${esc(isPast ? whenPast(e) : when(e))}" loading="lazy"></button>` : "";
     const tags = isPast ? "" : (e.info || []).map(t => `<li>${esc(t)}</li>`).join("");
     const n = (e.photos || []).length;
+    const v = (e.videos || []).filter(vinfo).length;
     const actions = isPast
       ? (n ? `<button class="ev-ph" data-id="${esc(e.id)}">📸 ${n === 1 ? "Foto ansehen" : "Fotos ansehen"} (${n})</button>`
-           : `<span class="ev-soon">📸 Fotos folgen bald</span>`)
+           : (v ? "" : `<span class="ev-soon">📸 Fotos folgen bald</span>`)) +
+        (v ? `<button class="ev-vid" data-id="${esc(e.id)}">🎬 ${v === 1 ? "Video" : "Videos"} (${v})</button>` : "")
       : `<a href="${maps(e)}" target="_blank" rel="noopener">📍 Route</a><button class="ev-s" data-id="${esc(e.id)}">↗ Teilen</button>`;
     return `<article class="ev${big ? " big" : ""}${isPast ? " past" : ""}">${fl}<div class="ev-b">
       <h3>${esc(e.venue)}</h3>
@@ -117,6 +120,55 @@
     al.classList.add("on"); al.scrollTop = 0; document.body.style.overflow = "hidden";
     if (push !== false) history.replaceState(null, "", "#fotos-" + e.id);
   }
+  /* ---- Video gallery: plays inside the website (YouTube / Instagram player loads only after a tap) */
+  function vinfo(u) {
+    let m;
+    if ((m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{6,})/i)))
+      return { name: "YouTube", tall: /shorts\//i.test(u), src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0&playsinline=1&modestbranding=1" };
+    if ((m = u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/i)))
+      return { name: "Instagram", tall: true, src: "https://www.instagram.com/" + (m[1] === "reels" ? "reel" : m[1]) + "/" + m[2] + "/embed/" };
+    if ((m = u.match(/tiktok\.com\/.*video\/(\d+)/i)))
+      return { name: "TikTok", tall: true, src: "https://www.tiktok.com/embed/v2/" + m[1] };
+    return null;
+  }
+  let vp, vlist = [], vi = 0, vev = null;
+  function playVideo(i) {
+    vi = (i + vlist.length) % vlist.length;
+    const v = vlist[vi];
+    if (!vp) {
+      vp = document.createElement("div"); vp.className = "vp"; vp.setAttribute("role", "dialog"); vp.setAttribute("aria-modal", "true");
+      vp.innerHTML = '<button class="lb-x" aria-label="Video schließen">✕</button><button class="lb-p" aria-label="Vorheriges Video">‹</button><div class="vp-box"></div><button class="lb-n" aria-label="Nächstes Video">›</button><div class="lb-c"></div>';
+      document.body.appendChild(vp);
+      vp.querySelector(".lb-x").onclick = closeVideo;
+      vp.querySelector(".lb-p").onclick = () => playVideo(vi - 1);
+      vp.querySelector(".lb-n").onclick = () => playVideo(vi + 1);
+      vp.onclick = ev => { if (ev.target === vp) closeVideo(); };
+      document.addEventListener("keydown", ev => { if (!vp.classList.contains("on")) return; if (ev.key === "Escape") { ev.stopImmediatePropagation(); closeVideo(); } if (ev.key === "ArrowRight") playVideo(vi + 1); if (ev.key === "ArrowLeft") playVideo(vi - 1); }, true);
+    }
+    const box = vp.querySelector(".vp-box");
+    box.className = "vp-box" + (v.tall ? " tall" : "");
+    box.innerHTML = `<iframe src="${esc(v.src)}" title="Karaoke-Video ${vi + 1} – ${esc(vev.venue)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const many = vlist.length > 1;
+    vp.querySelector(".lb-p").hidden = vp.querySelector(".lb-n").hidden = !many;
+    vp.querySelector(".lb-c").textContent = (many ? (vi + 1) + " / " + vlist.length + " · " : "") + "Video via " + v.name;
+    vp.classList.add("on"); document.body.style.overflow = "hidden";
+  }
+  function closeVideo() {
+    vp.classList.remove("on"); vp.querySelector(".vp-box").innerHTML = "";            // stops the video
+    if (!(al && al.classList.contains("on"))) document.body.style.overflow = "";
+  }
+  function openVideos(e) {
+    vev = e; vlist = e.videos.map(vinfo).filter(Boolean);
+    openAlbum(Object.assign({}, e, { photos: [] }), false);
+    al.querySelector(".alb-h p").textContent = whenPast(e) + " · " + vlist.length + (vlist.length === 1 ? " Video" : " Videos");
+    al.querySelectorAll(".alb-note").forEach(n => n.remove());
+    const names = [...new Set(vlist.map(v => v.name))].join(" / ");
+    const poster = e.flyer ? src(e, e.flyer) : "";
+    al.querySelector(".al-g").outerHTML = `<div class="vg">${vlist.map((v, i) => `<button class="vg-t${v.tall ? "" : " wide"}" data-i="${i}" aria-label="Video ${i + 1} abspielen">
+        <img src="${esc(src(e, "video" + (i + 1) + ".jpg"))}" data-fb="${esc(poster)}" onerror="this.onerror=null;if(this.dataset.fb){this.src=this.dataset.fb;this.classList.add('fb')}else{this.remove()}" alt="Karaoke-Video ${i + 1} im ${esc(e.venue)}" loading="lazy"><span class="vg-play">▶</span><span class="vg-l">Video ${i + 1}</span></button>`).join("")}</div>
+      <p class="vid-note">🔒 Die Videos werden erst beim Antippen von ${names} geladen (siehe <a href="/datenschutz.html">Datenschutz</a>). Du willst nicht in einem Video sein? <a href="https://wa.me/${WA}?text=${encodeURIComponent("Hallo Vivi, bitte entfernt ein Video vom Karaoke-Abend im " + e.venue + " (" + whenPast(e) + "). Video Nr.: ")}" target="_blank" rel="noopener">Kurze Nachricht genügt</a> – wir nehmen es umgehend offline.</p>`;
+    al.querySelectorAll(".vg-t").forEach(b => b.onclick = () => playVideo(+b.dataset.i));
+  }
   function closeAlbum() {
     al.classList.remove("on"); document.body.style.overflow = "";
     if (location.hash.startsWith("#fotos-")) history.replaceState(null, "", location.pathname + location.search);
@@ -133,6 +185,7 @@
       const old = b.textContent; b.textContent = "✓ Link kopiert"; setTimeout(() => b.textContent = old, 2000);
     });
     root.querySelectorAll(".ev-ph").forEach(b => b.onclick = () => openAlbum(list.find(x => x.id === b.dataset.id)));
+    root.querySelectorAll(".ev-vid").forEach(b => b.onclick = () => openVideos(list.find(x => x.id === b.dataset.id)));
   }
 
   /* ---- Homepage: up to 3 next events; button to /events only when there are more */
