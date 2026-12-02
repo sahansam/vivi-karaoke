@@ -59,7 +59,7 @@ window.EVENTS = [
     info:    ["Raucherlokal", "Eintritt frei"],
     text:    "Karaoke-Abend im l'incontro in Bad Cannstatt – komm vorbei und sing mit!",
     flyer:   "flyer.jpg",
-    photos:  0,
+    photos:  4,
   },
 
   {
