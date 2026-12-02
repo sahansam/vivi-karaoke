@@ -75,3 +75,18 @@ footer a{color:var(--mute);margin:0 6px}
   html{font-size:17px}
   main{max-width:1160px}
 }
+
+/* Two plans (bar page): single night | monthly */
+.plans{margin:40px 0 8px}
+.plans-g{display:grid;gap:14px}
+.plan{display:flex;flex-direction:column;text-align:center;padding:22px 18px;border-radius:20px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.plan.hot{border:1.5px solid var(--gold);background:linear-gradient(160deg,rgba(227,184,88,.16),rgba(0,0,0,.25) 60%);box-shadow:0 0 0 6px rgba(227,184,88,.07)}
+.plan-k{align-self:center;margin:0;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;border:1px solid var(--gold);color:var(--gold)}
+.plan.hot .plan-k{background:var(--gold);color:var(--ink)}
+.plan h3{margin:10px 0 6px;font-size:1.2rem;color:var(--cream)}
+.plan>p{margin:0 0 14px;color:var(--mute)}
+.plan-l{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;text-align:left}
+.plan-l li{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.95rem}
+.plan-b{margin-top:auto}
+@media (min-width:640px){.plans-g{grid-template-columns:1fr 1fr;align-items:stretch}}
+@media (min-width:960px){.plans{max-width:900px;margin-left:auto;margin-right:auto}.plan{padding:28px 26px}}
