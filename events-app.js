@@ -26,12 +26,22 @@
     return (d >= lastSun(2) && d < lastSun(9)) ? "+02:00" : "+01:00";
   }
 
+  function endDate(e) {
+    const [h, m] = (e.time || "20:00").split(":").map(Number);
+    const end = new Date(e.date + "T00:00"); end.setHours(h + 5, m || 0);
+    const p = n => String(n).padStart(2, "0");
+    return end.getFullYear() + "-" + p(end.getMonth() + 1) + "-" + p(end.getDate()) + "T" + p(end.getHours()) + ":" + p(end.getMinutes()) + ":00" + offset(end);
+  }
   /* ---- Google event schema for upcoming events */
   if (upcoming.length) {
     const ld = upcoming.map(e => ({
       "@context": "https://schema.org", "@type": "Event",
       name: "Karaoke-Abend im " + e.venue,
       startDate: e.date + "T" + (e.time || "20:00") + ":00" + offset(dt(e)),
+      endDate: endDate(e),
+      offers: { "@type": "Offer", url: BASE + "events", availability: "https://schema.org/InStock",
+                validFrom: e.date + "T00:00:00" + offset(dt(e)),
+                ...((e.info || []).some(t => /eintritt frei/i.test(t)) ? { price: "0", priceCurrency: "EUR" } : {}) },
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       description: e.text || "",
