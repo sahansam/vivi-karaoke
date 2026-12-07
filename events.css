@@ -106,3 +106,11 @@
 .vp-box iframe{width:100%;height:100%;border:0;display:block;background:#000}
 @media (min-width:640px){.vg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vg-play{width:56px;height:56px}}
 @media (min-width:960px){.vg{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+
+/* Review prompt inside photo / video albums */
+.alb-rv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px solid rgba(227,184,88,.55);background:linear-gradient(160deg,rgba(227,184,88,.12),rgba(0,0,0,.2) 70%);color:var(--cream);text-decoration:none;font-size:.92rem}
+.alb-rv img{width:28px;height:28px;flex:none}
+.alb-rv b{color:var(--gold)}
+.alb-rv-s{margin-left:auto;color:#fbbc04;letter-spacing:.08em}
+.alb-rv:hover{border-color:var(--gold)}
+@media (max-width:420px){.alb-rv-s{display:none}}

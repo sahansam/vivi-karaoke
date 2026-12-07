@@ -55,6 +55,7 @@
   }
 
   /* ---- Lightbox (flyers + albums) */
+  const REVIEW = "https://g.page/r/CTqM6clpUkZ_EBI/review";   // direct Google review link
   let lb, imgs = [], idx = 0, ctx = null;
   const WA = "4917648664446";
   function openLB(arr, i, ev) {
@@ -119,6 +120,7 @@
       <div class="alb-h"><div><h3>${esc(e.venue)}</h3><p>${esc(whenPast(e))} · ${e.photos.length} ${e.photos.length === 1 ? "Foto" : "Fotos"}</p>
       </div>
       <button class="alb-x" aria-label="Album schließen">✕</button></div>
+      <a class="alb-rv" href="${REVIEW}" target="_blank" rel="noopener"><img src="/google-g.png" alt="Google" width="28" height="28"><span><b>Ihr wart dabei?</b> Bewertet uns auf Google</span><span class="alb-rv-s" aria-hidden="true">★★★★★</span></a>
       <div class="al-g">${e.photos.map((f, i) => `<button data-i="${i}" aria-label="Foto ${i + 1} groß anzeigen"><img src="${esc(src(e, "thumbs/" + f))}" data-full="${esc(src(e, f))}" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" alt="Karaoke im ${esc(e.venue)}, ${esc(whenPast(e))}, Foto ${i + 1}" loading="lazy" decoding="async"></button>`).join("")}</div>
     </div>`;
     al.querySelector(".alb-x").onclick = closeAlbum;
