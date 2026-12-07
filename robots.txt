@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /update-clean/
+Disallow: /fotos-2026-11-28-lincontro/
+
 Sitemap: https://vivikaraoke.de/sitemap.xml
