@@ -179,6 +179,15 @@ footer nav{display:flex;justify-content:center;gap:16px;margin-top:6px}
 .tile b,.tile small,.tile span{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
 .tile small{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}
 a.tile:active{transform:scale(.98)}
+/* info tiles (Karaoke & DJ) look calm; link tiles (Wofür bucht ihr uns?) look like buttons */
+#about .tile{border-color:rgba(255,255,255,.06);background:rgba(255,255,255,.025)}
+#more a.tile{display:flex;flex-direction:column;align-items:center;position:relative;border:1.5px solid rgba(227,184,88,.6);background:linear-gradient(160deg,rgba(227,184,88,.10),rgba(0,0,0,.25) 65%);cursor:pointer;padding-bottom:12px}
+#more a.tile .go{display:inline-block;margin-top:auto;padding:5px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:.78rem;font-weight:700;white-space:nowrap}
+#more a.tile:hover,#more a.tile:focus-visible{border-color:var(--gold);background:linear-gradient(160deg,rgba(227,184,88,.2),rgba(0,0,0,.25) 65%)}
+#more a.tile:hover .go{filter:brightness(1.08)}
+#more a.tile b{margin-bottom:10px}
+@media (max-width:420px){#more a.tile .go{font-size:.72rem;padding:4px 10px}}
+
 .faq details{border-bottom:1px solid rgba(251,241,220,.12);padding:12px 4px}
 .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
@@ -295,7 +304,7 @@ a.tile:active{transform:scale(.98)}
 
   <section class="sec" id="more">
     <h2>Wofür bucht ihr uns?</h2>
-    <div class="grid"><a class="tile" href="/karaoke-jga-stuttgart"><span class="ic">🥂</span><b>Junggesellen&shy;abschied</b></a><a class="tile" href="/karaoke-geburtstag-party"><span class="ic">🎂</span><b>Geburtstag &amp; Party</b></a><a class="tile" href="/karaoke-firmenfeier-stuttgart"><span class="ic">🏢</span><b>Firmen- &amp; Weihnachtsfeier</b></a><a class="tile" href="/karaoke-fuer-kneipen-bars"><span class="ic">🍺</span><b>Für Kneipen &amp; Bars</b></a></div>
+    <div class="grid"><a class="tile" href="/karaoke-jga-stuttgart"><span class="ic">🥂</span><b>Junggesellen&shy;abschied</b><span class="go">Mehr erfahren →</span></a><a class="tile" href="/karaoke-geburtstag-party"><span class="ic">🎂</span><b>Geburtstag &amp; Party</b><span class="go">Mehr erfahren →</span></a><a class="tile" href="/karaoke-firmenfeier-stuttgart"><span class="ic">🏢</span><b>Firmen- &amp; Weihnachtsfeier</b><span class="go">Mehr erfahren →</span></a><a class="tile" href="/karaoke-fuer-kneipen-bars"><span class="ic">🍺</span><b>Für Kneipen &amp; Bars</b><span class="go">Mehr erfahren →</span></a></div>
     <h2 style="margin-top:28px">So einfach geht’s</h2>
     <div class="steps">
       <div><div class="n">1</div><b>Anfragen</b><span>Datum, Ort &amp; Anlass per WhatsApp</span></div>
